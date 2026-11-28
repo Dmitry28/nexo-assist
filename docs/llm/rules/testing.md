@@ -1,6 +1,6 @@
 # Testing Conventions
 
-**Run specs through the npm scripts** — `npm test -- <path>`, `npm run test:cov`, `npm run test:e2e` — never a bare `npx jest`. NestJS 12 is ESM-only; the app and its specs stay CommonJS and load it through Node's `require(esm)`, which Jest supports only under `--experimental-vm-modules`, and the scripts set it (why: the note in `jest.config.js`). A bare `jest` fails every suite that imports `@nestjs/*`. In an IDE test runner, put `NODE_OPTIONS=--experimental-vm-modules` in the run configuration.
+**Run specs through the npm scripts** (`npm test -- <path>`, `npm run test:cov`, `npm run test:e2e`), never a bare `npx jest`: NestJS 12 is ESM-only and Jest needs `--experimental-vm-modules` to load it (why: `jest.config.js`). In an IDE test runner, set `NODE_OPTIONS=--experimental-vm-modules` in the run configuration.
 
 ## Layout
 
