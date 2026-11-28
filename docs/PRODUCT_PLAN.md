@@ -1188,12 +1188,6 @@ limit)` с пересборкой. Цикл по упорядоченному с
   локальное ограничение). Аргумента «зато закроем advisory» нет: `multer@2.5.0` уже стоит
   (`overrides` в `package.json`, а `@nestjs/platform-express` и `11.2.12`, и `12.6.3` сами
   зависят от `2.5.0`).
-- **`@willsoto/nestjs-prometheus` остаётся на `6.1.1` при latest `7.0.0`.** v7 заменила peer
-  `prom-client` на `@prometheus-io/client`: это смена библиотеки метрик, а не новая версия.
-  Использование у нас узкое (типы `Counter`/`Gauge` в `src/metrics/watch.metrics.ts`), так что
-  переход дешёвый. Преемник подтверждён: `npm install` печатает «prom-client has been replaced by
-  @prometheus-io/client» (deprecation самого `prom-client@15.1.3`, 2026-11-28). Осталось сделать:
-  заменить `prom-client` на `@prometheus-io/client` и поднять обёртку до `7` одним PR.
 - **`cron` остаётся на `4.4.0` при latest `4.4.2`.** `@nestjs/schedule` пинит `cron` ровно
   (`6.1.3` и `12.0.4` — оба `4.4.0`). Вторая копия в корне даёт два несовместимых типа `CronJob`
   и `tsc` падает в `watch.scheduler.ts` (`addCronJob`). Поднимать только вместе с
