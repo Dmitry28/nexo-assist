@@ -46,18 +46,29 @@
   field the dedicated endpoint has. Check the raw body once before believing it, and never turn a
   failed call into a negative result: retry, then report what could not be fetched.
 
+## Fresh-Eyes Review Gate
+
+Before **every PR** and again before **every merge** (owner, 2026-11-28), review the result, the
+PR with its comments and the task in isolation — a fork that sees only the diff, judged by the
+[logic-review](logic-review.md) and [code-review](code-review.md) criteria, with
+[workflow.md](workflow.md) fully followed. Then a separate pass over every `.md` the change
+touches: correct, minimal, no duplication, nothing the AI already knows
+([llm-skills-guide.md](llm-skills-guide.md)).
+
 ## PR Lifecycle
 
 1. **Full pre-PR review**: the post-completion review
    ([workflow.md](workflow.md#post-completion-checklist) steps 4–6) over the whole branch
-   (`dev..HEAD`) — it catches cross-step issues the per-step reviews miss. Then push **once** and
-   open the PR against `dev` (`gh pr create --base dev`).
+   (`dev..HEAD`), then the [fresh-eyes gate](#fresh-eyes-review-gate) — they catch cross-step
+   issues the per-step reviews miss. Then push **once** and open the PR against `dev`
+   (`gh pr create --base dev`).
 2. Wait for required CI checks (`gh pr checks <n> --watch`). Then re-read the PR title and body
    against the final diff ([format rules](../commands/git/rules/changes-message-format-rules.md)
    § 2), and treat every PR comment and review as a review finding
    ([workflow.md § Post-completion checklist](workflow.md#post-completion-checklist) steps 5–6):
    fix `[H]`, log the rest, reply with the verdict.
-3. **Give the owner the PR link and wait for the merge approval** (§ Approval) — owner's rule,
+3. Run the [fresh-eyes gate](#fresh-eyes-review-gate) again on the final PR.
+   **Give the owner the PR link and wait for the merge approval** (§ Approval) — owner's rule,
    2026-10-06: the link comes before every merge, even under a standing "merge after review".
    Then merge and delete the branch (`gh pr merge <n> --merge --delete-branch`).
 4. **Release** (separate approval): test the change locally against `dev`, then promote —
