@@ -46,7 +46,7 @@ jobs:
         run: npm ci
 
       # Blocking at high: every high/critical had a fix within range (2026-10-21). The remaining
-      # moderates need Nest 12 (js-yaml via @nestjs/swagger) or have no fix (sprintf-js).
+      # moderates are dev tooling (jest, @nestjs/cli chains) or have no fix (sprintf-js).
       - name: Security audit
         run: npm audit --audit-level=high
 

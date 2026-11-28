@@ -18,7 +18,7 @@ Deduplicate and use the combined list.
 | ------------- | ----------------------------- |
 | `.ts`         | `npx eslint <files> --no-fix` |
 | `.ts`         | `npm run typecheck`           |
-| `*.spec.ts`   | `npx jest <test-file>`        |
+| `*.spec.ts`   | `npm test -- <test-file>`     |
 | any           | `npm run format:check`        |
 
 Report ✅ pass or ❌ fail with relevant error output. Report only — never fix: inside `/git-commit` a

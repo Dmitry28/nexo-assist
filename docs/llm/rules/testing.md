@@ -1,5 +1,7 @@
 # Testing Conventions
 
+**Run specs through the npm scripts** — `npm test -- <path>`, `npm run test:cov`, `npm run test:e2e` — never a bare `npx jest`. NestJS 12 is ESM-only; the app and its specs stay CommonJS and load it through Node's `require(esm)`, which Jest supports only under `--experimental-vm-modules`, and the scripts set it (why: the note in `jest.config.js`). A bare `jest` fails every suite that imports `@nestjs/*`. In an IDE test runner, put `NODE_OPTIONS=--experimental-vm-modules` in the run configuration.
+
 ## Layout
 
 - **Unit tests** — `<file>.spec.ts` in a `__tests__/` folder inside the same layer as the source (e.g. `sources/scraping/__tests__/paginate.spec.ts`), so specs don't clutter the source folder. Jest finds them anywhere under `src/`.

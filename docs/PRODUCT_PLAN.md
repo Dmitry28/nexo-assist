@@ -1,7 +1,7 @@
 # Product Plan — Listing Watch Bot
 
 Дорожная карта: превращаем прототип `land-scraper` в многопользовательский
-сервис на скелете **nexo-assist** (NestJS 11). Логику парсинга портируем из
+сервис на скелете **nexo-assist** (NestJS 12). Логику парсинга портируем из
 land-scraper с рефакторингом. Развиваем по фазам — от простого локального к
 распределённому. Как продукт работает — в [PRODUCT.md](PRODUCT.md).
 
@@ -1171,23 +1171,19 @@ limit)` с пересборкой. Цикл по упорядоченному с
   прогона закрывает; отложено как продуктовое решение, а не техдолг.
 
 Отложенные мажоры зависимостей — итоги обновления **2026-11-28** (остальное
-поднято до последних версий, включая `@sentry/nestjs@11`, OpenTelemetry `0.301`, `dotenv@18`;
-проверено фактическими peer-диапазонами и полным прогоном проверок, не по памяти):
+поднято до последних версий, включая NestJS 12, `@sentry/nestjs@11`, OpenTelemetry `0.301`,
+`dotenv@18`, `@willsoto/nestjs-prometheus@7`; проверено фактическими peer-диапазонами и полным
+прогоном проверок, не по памяти). **NestJS 12 — ESM-only, но миграция проекта на ESM не
+понадобилась:** CommonJS-приложение грузит его через `require(esm)` Node 24 (боевой запуск
+`node dist/main` проверен), а Jest — с флагом `--experimental-vm-modules` (см.
+[testing.md](llm/rules/testing.md)). Держим за бортом:
 
-- **NestJS 12 — упирается в ESM, не в экосистему.** С 2026-09-09 блокер ушёл: `@nestjs/throttler@6.8`
-  и `@sentry/nestjs@11` объявляют peer `^12`. Но пакеты `@nestjs/*@12` — `"type": "module"`, а наш
-  билд и Jest — CommonJS: на `@nestjs/common@12` падают 35 из 71 unit-наборов
-  («Must use import to load ES Module»), хотя `tsc` и `nest build` проходят. Значит, это не
-  обновление зависимостей, а отдельная миграция проекта на ESM: `tsconfig` (`module`),
-  конфиг Jest, расширения в импортах, порядок загрузки `sentry.ts` → `tracing.ts` в `main.ts`.
-  Держим всё семейство разом: `common`, `core`, `platform-express`, `testing`, `config`,
-  `schedule`, `swagger`, `terminus`, `typeorm`, `cli`, `schematics` (`schedule@12` принимает
-  Nest 11, но тоже ESM; `swagger@12` требует `core ^12`). `@nestjs/cli@12` тянет
-  `@angular-devkit/core@22`, которому нужен Node `^24.15`; при `engine-strict=true` в `.npmrc` на
-  более старом Node `npm install` падает (CI и `node:24-alpine` берут свежий 24.x, это
-  локальное ограничение). Аргумента «зато закроем advisory» нет: `multer@2.5.0` уже стоит
-  (`overrides` в `package.json`, а `@nestjs/platform-express` и `11.2.12`, и `12.6.3` сами
-  зависят от `2.5.0`).
+- **`@nestjs/cli` и `@nestjs/schematics` остаются на `11`.** Сборка и `nest start --watch` на
+  них с Nest 12 работают, так что `12` ничего функционально не даёт. Цена: `@nestjs/cli@12`
+  тянет `@angular-devkit/core@22`, которому нужен Node `^24.15`, а при `engine-strict=true` в
+  `.npmrc` `npm install` на более старом Node падает (CI и `node:24-alpine` берут свежий 24.x —
+  это ограничение рабочих машин). Поднимать вместе с `engines.node >=24.15`, когда Node
+  локально всё равно обновится.
 - **`cron` остаётся на `4.4.0` при latest `4.4.2`.** `@nestjs/schedule` пинит `cron` ровно
   (`6.1.3` и `12.0.4` — оба `4.4.0`). Вторая копия в корне даёт два несовместимых типа `CronJob`
   и `tsc` падает в `watch.scheduler.ts` (`addCronJob`). Поднимать только вместе с
@@ -1220,11 +1216,10 @@ limit)` с пересборкой. Цикл по упорядоченному с
   понижал исправленный `2.4.0` из `platform-express` до `2.3.0`), шаг блокирует на `high`.
   Осталось 21 moderate, в рантайме недостижимые: `js-yaml` через `@nestjs/swagger` (Swagger в
   проде выключен; лечится Nest 12) и `sprintf-js` (фикса нет).
-- **`overrides` в package.json — снять, когда догонит апстрим [L].** 2026-10-25 вышли high-фиксы,
-  которые `platform-express` и `swagger` не берут сами (зависимость у них прибита точно): `multer`
-  → `^2.5.0`, `js-yaml` → `^5.5.0` (заодно ушли и moderate). Каретка — чтобы override не понизил
-  версию, как прошлый на `multer`. Снять, когда `npm view @nestjs/platform-express dependencies`
-  покажет `multer` ≥ 2.5.0, а `@nestjs/swagger` — `js-yaml` ≥ 5.4.1.
+- ~~**`overrides` в package.json — снять, когда догонит апстрим [L].**~~ **Закрыто 2026-11-28:**
+  `@nestjs/platform-express@12` и `@nestjs/swagger@12` сами ставят `multer 2.5.0` и
+  `js-yaml 5.5.0`, оба `overrides` сняты. В `npm audit` остались только moderate в dev-инструментах
+  (`jest`, цепочка `@nestjs/cli`) и `sprintf-js` (фикса нет).
 - **CI идёт долго, хотя сама работа — 1–2 минуты [M].** Найдено 2026-10-06. `build-and-test`
   занимает ~1,2 мин, сборка образа — 1–2 мин; всё остальное — ожидание:
   1. **Очередь раннеров GitHub.** 2026-10-05 задачи на `ubuntu-latest` четыре раза ждали раннер
