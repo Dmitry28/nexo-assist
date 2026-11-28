@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
+import type { Counter, Gauge } from '@prometheus-io/client';
 import { InjectMetric } from '@willsoto/nestjs-prometheus';
-import type { Counter, Gauge } from 'prom-client';
 
 // Product metric names — kept together so the scheduler stays free of metric plumbing.
 export const DELIVERIES_TOTAL = 'nexo_deliveries_total';
@@ -17,12 +17,12 @@ export type PauseReason = 'blocked' | 'dead' | 'unwatchable';
 @Injectable()
 export class WatchMetrics {
   constructor(
-    @InjectMetric(DELIVERIES_TOTAL) private readonly deliveries: Counter,
-    @InjectMetric(POLL_ERRORS_TOTAL) private readonly pollErrors: Counter,
-    @InjectMetric(SUBSCRIPTIONS_PAUSED_TOTAL) private readonly paused: Counter,
-    @InjectMetric(PHOTO_FALLBACKS_TOTAL) private readonly photoFallbacks: Counter,
-    @InjectMetric(USERS) private readonly users: Gauge,
-    @InjectMetric(ACTIVE_SUBSCRIPTIONS) private readonly activeSubscriptions: Gauge,
+    @InjectMetric(DELIVERIES_TOTAL) private readonly deliveries: Counter<string>,
+    @InjectMetric(POLL_ERRORS_TOTAL) private readonly pollErrors: Counter<string>,
+    @InjectMetric(SUBSCRIPTIONS_PAUSED_TOTAL) private readonly paused: Counter<string>,
+    @InjectMetric(PHOTO_FALLBACKS_TOTAL) private readonly photoFallbacks: Counter<string>,
+    @InjectMetric(USERS) private readonly users: Gauge<string>,
+    @InjectMetric(ACTIVE_SUBSCRIPTIONS) private readonly activeSubscriptions: Gauge<string>,
   ) {}
 
   recordDelivery(source: string): void {
