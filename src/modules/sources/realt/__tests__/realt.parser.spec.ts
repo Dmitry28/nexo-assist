@@ -7,12 +7,12 @@ import { extractPage, mapObject } from '../realt.parser';
 const fixture = readFileSync(join(__dirname, 'fixtures/realt-search.html'), 'utf8');
 
 describe('extractPage', () => {
-  it('reads objects and the pagination block', () => {
-    const { objects, pagination } = extractPage(fixture);
+  it('reads objects and the pagination total', () => {
+    const { objects, totalCount } = extractPage(fixture);
 
     expect(objects).toHaveLength(3);
     expect(objects[0].code).toBe(4152736);
-    expect(pagination?.totalCount).toBe(3);
+    expect(totalCount).toBe(3);
   });
 
   // The type is asserted, not just the message: Sentry derives `kind` from it (see the
@@ -69,7 +69,7 @@ describe('extractPage', () => {
     expect(extractPage(nullObjects)).toEqual({
       objects: [],
       received: 0,
-      pagination: null,
+      totalCount: undefined,
       linkPath: null,
     });
   });
@@ -83,7 +83,7 @@ describe('extractPage', () => {
     expect(extractPage(noObjects)).toEqual({
       objects: [],
       received: 0,
-      pagination: null,
+      totalCount: undefined,
       linkPath: null,
     });
   });

@@ -3,6 +3,7 @@ import { ISO_NUMERIC } from '../scraping/currency';
 import {
   asArray,
   asCoordinates,
+  asNumber,
   asPositiveNumber,
   asPrice,
   asRecord,
@@ -52,16 +53,13 @@ interface RawRealtObject {
   slides?: unknown;
 }
 
-interface RawPagination {
-  totalCount: number;
-}
-
 /** One page of a realt search: objects, pagination block and object-URL slug (null = unknown). */
 export interface RealtPage {
   objects: RawRealtObject[];
   /** How many objects realt sent, before any malformed one was dropped — what totalCount counts. */
   received: number;
-  pagination: RawPagination | null;
+  /** The search's total from the pagination block; undefined = unknown, read as «no next page». */
+  totalCount: number | undefined;
   linkPath: string | null;
 }
 
@@ -97,9 +95,7 @@ export function extractPage(html: string): RealtPage {
     objects: withIds(objects ?? [], (obj) => obj.code, 'realt'),
     received: objects?.length ?? 0,
     linkPath: linkPath(pageProps),
-    // Left a plain cast, unlike `objects`: nothing dereferences this block, parsePage only
-    // reads `totalCount` off it, and a wrong shape yields NaN → "no next page". Nothing to guard.
-    pagination: (pageProps.pagination as RawPagination | undefined) ?? null,
+    totalCount: asNumber(asRecord(pageProps.pagination)?.totalCount),
   };
 }
 
@@ -145,7 +141,7 @@ export const isGoneItem = (notFoundHtml: string): boolean =>
 
 /** A search page as the shared walk reads it — the object-URL slug comes from the search URL. */
 export function parsePage(html: string, { url, sent }: PageContext): SearchPage<boolean> {
-  const { objects, received, pagination, linkPath } = extractPage(html);
+  const { objects, received, totalCount, linkPath } = extractPage(html);
   // The search URL first, the page's own declaration second: `seoPayload.parentUrl` reads `/`
   // on region-prefixed pages (measured on /grodno-region/sale/cottages/).
   const slug = slugFromSearch(url) ?? linkPath;
@@ -153,7 +149,7 @@ export function parsePage(html: string, { url, sent }: PageContext): SearchPage<
   // A running count, not `page × pageSize`: realt bundles its first k pages into page 1
   // (pageSize 30…360, measured) and then serves `?page=2` as its page k+1, so our page number
   // and its page size do not multiply. A page past the end is served as page 1 again.
-  const more = pagination !== null && sent + received < pagination.totalCount;
+  const more = totalCount !== undefined && sent + received < totalCount;
   return { listings: objects.map((obj) => mapObject(obj, slug)), next: more, sent: received };
 }
 
