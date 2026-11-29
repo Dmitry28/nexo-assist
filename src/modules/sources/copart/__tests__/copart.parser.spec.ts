@@ -46,6 +46,14 @@ describe('copart listingsFrom', () => {
       SourceUnavailableError,
     );
   });
+
+  it("drops an auction date out of Date's range instead of failing the page", () => {
+    const lot = { lotNumberStr: '1', ld: 'x', ad: 1e20 };
+    const [listing] = listingsFrom(
+      JSON.stringify({ returnCode: 1, data: { results: { content: [lot] } } }),
+    );
+    expect(listing?.externalId).toBe('1');
+  });
 });
 
 const pageCtx = { url: '', page: 1, now: new Date(), sent: 0 };

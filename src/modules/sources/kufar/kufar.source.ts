@@ -1,3 +1,5 @@
+import { stripWww } from '@/common/url';
+
 import { defineSource } from '../source-definition';
 
 import { HOST, isGoneItem, matchAdOn, parseItem, parsePage } from './kufar.parser';
@@ -10,7 +12,7 @@ const matchReAd = matchAdOn(`re.${HOST}`);
 const ITEM_PAGE = /^\/item\/(\d+)\/?$/;
 function matchItem(url: string): { id: string; url: string } | null {
   const { hostname, pathname } = new URL(url);
-  const id = hostname === `www.${HOST}` ? ITEM_PAGE.exec(pathname)?.[1] : undefined;
+  const id = stripWww(hostname) === HOST ? ITEM_PAGE.exec(pathname)?.[1] : undefined;
   return id ? { id, url: `https://www.${HOST}/item/${id}` } : matchReAd(url);
 }
 

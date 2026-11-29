@@ -46,6 +46,8 @@ if (process.env.SENTRY_DSN && reportsFromThisStage) {
     tracesSampleRate: 0,
     // The fetch integration records every outgoing request — the paid anti-bot services' keys
     // ride in their query strings (sources/scraping/providers.ts).
+    // TODO [L]: HEARTBEAT_URL keeps its secret in the path, which redactBreadcrumb does not scrub —
+    // its 5-minute ping likely rides on most events (inferred from the SDK, not seen live).
     beforeBreadcrumb: (crumb) => redactBreadcrumb(crumb),
     beforeSend: (event) =>
       event.request?.url === undefined

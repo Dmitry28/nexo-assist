@@ -13,11 +13,3 @@
 <!-- What to test manually; edge cases to verify. -->
 
 - [ ]
-
-## Checklist
-
-- [ ] Code follows project conventions (`docs/llm/rules/`)
-- [ ] Full checks of `/verify-task-result` pass locally (`test:e2e` included)
-- [ ] Tests added/updated
-- [ ] New env variable? Wired per `docs/llm/rules/architecture.md` § Adding a New Env Variable
-- [ ] No secrets or sensitive data committed

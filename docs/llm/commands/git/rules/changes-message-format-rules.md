@@ -44,7 +44,7 @@ Based on [Conventional Commits v1.0.0](https://www.conventionalcommits.org/en/v1
 ```
 feat(telegram): publish the command menu and add /help
 fix(subscriptions): handle 409 on duplicate user email
-chore(deps): bump nestjs to 11.1
+build(deps): bump nestjs to 12
 refactor: drop the unused legacy env vars
 ```
 

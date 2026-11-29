@@ -3,7 +3,7 @@ const URL_PATTERN = /https?:\/\/\S+/i;
 const MAX_URL_LENGTH = 2048;
 
 /** `www.` is not part of a site's identity — drop it before comparing or canonicalizing a host. */
-const stripWww = (hostname: string): string => hostname.replace(/^www\./, '');
+export const stripWww = (hostname: string): string => hostname.replace(/^www\./, '');
 
 /** Return `url` with `key=value` set (added or replaced) — for building paginated page URLs. */
 export function withParam(url: string, key: string, value: string): string {

@@ -57,6 +57,17 @@ describe('av.by parsePage', () => {
     ]);
   });
 
+  it('skips a null photo instead of failing the page', () => {
+    const advert = {
+      id: 3,
+      publicUrl: 'https://cars.av.by/bmw/x5/3',
+      photos: [null, { medium: { url: 'https://avcdn.av.by/3.jpg' } }],
+    };
+    expect(parsePage(pageWith({ adverts: [advert], count: 1 })).listings[0]?.images).toEqual([
+      'https://avcdn.av.by/3.jpg',
+    ]);
+  });
+
   it('fails loudly when no advert carries an av.by link — publicUrl renamed?', () => {
     const adverts = [{ id: 1, publicUrl: 'https://evil.example/1' }, { id: 2 }];
     expect(() => parsePage(pageWith({ adverts, count: 2 }))).toThrow(SourceUnavailableError);
