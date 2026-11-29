@@ -12,27 +12,32 @@ start; more frequent once throttling/dedupe land).
 
 ## Status now (implemented)
 
-- Sources: **kufar (sale and long-term rent), kufar travel (per-night rent), realt, vacancies from
-  gsz.gov.by (state vacancy bank) and rabota.by, and fixed pages — ghb.by's price list,
-  grodnorik.gov.by's auction notices, prometr.by new-build complexes, gridom.by developers'
-  units and gcn.by state auctions (no paging there), and cars and parts behind anti-bot protection —
-  used parts from idriver.by and bamper.by, used cars from cars.av.by (a brand or model page — its
-  `/filter` links ignore their filters). US auction lots from bid.cars (the pasted search:
-  the free page when it opens, otherwise Copart and IAAI with the same filters (one house not answering, the other's lots still go out; a layout change or spent paid keys stop the whole search until fixed, and the owner is alerted) — odometer,
-  engine size and start code (which the auctions' search does not take) are applied to the lots
-  fetched, shown on the card; any other filter they cannot honour, and `status=All`, are refused; fallback cards link to
-  the auction page), and the auctions themselves — copart.com (up
-  to the 500-listing window; the link’s `searchCriteria`, or else `query` / make / model) and
-  iaai.com (up to the 500-listing window; the link’s `Keyword`; through our proxy)** — via the adapter
-  registry. copart.com refuses every IP we have (Imperva), so its search goes up the fetch
-  ladder as a POST and is read through a paid service (ScrapingAnt / ScraperAPI) when the free
-  rungs fail — so Copart and bid.cars searches (its Copart walk) share a daily paid-credit budget of
-  their own: about 50 such searches bot-wide, past which a new one is refused. A paged search is fetched newest-first, and a run looks at its **newest 500 listings**
-  (up to 20 pages, paced) — a pasted sort or page number is overridden; a search that gains more than that
-  between two runs loses the rest (the owner is told via Sentry). A protected site is read as its
-  first page only (a page with nothing seen before tells the owner the same way; each page may be paid; a run fetches a search once, however many users watch
-  it, and a new search past its site group's daily paid-credit budget is refused — one already watched
-  never is): av.by's 25 «актуальные».
+- Sources, via the adapter registry:
+  - **Real estate:** kufar (sale and long-term rent), kufar travel (per-night rent), realt.
+  - **Vacancies:** gsz.gov.by (state vacancy bank), rabota.by.
+  - **Fixed pages** (no paging): ghb.by's price list, grodnorik.gov.by's auction notices,
+    prometr.by new-build complexes, gridom.by developers' units, gcn.by state auctions.
+  - **Cars and parts behind anti-bot protection:** used parts from idriver.by and bamper.by; used
+    cars from cars.av.by (a brand or model page — its `/filter` links ignore their filters).
+  - **US auction lots — bid.cars:** the pasted search, from the free page when it opens, otherwise
+    from Copart and IAAI with the same filters. One house not answering, the other's lots still go
+    out; a layout change or spent paid keys stop the whole search until fixed, and the owner is
+    alerted. Odometer, engine size and start code (which the auctions' search does not take) are
+    applied to the lots fetched and shown on the card; any other filter they cannot honour, and
+    `status=All`, are refused. Fallback cards link to the auction page.
+  - **US auctions themselves:** copart.com (the link's `searchCriteria`, or else `query` / make /
+    model) and iaai.com (the link's `Keyword`; through our proxy), each up to the 500-listing
+    window. copart.com refuses every IP we have (Imperva), so its search goes up the fetch ladder
+    as a POST and is read through a paid service (ScrapingAnt / ScraperAPI) when the free rungs
+    fail — so Copart and bid.cars searches (its Copart walk) share a daily paid-credit budget of
+    their own: about 50 such searches bot-wide, past which a new one is refused.
+- **What a run reads:** a paged search is fetched newest-first, and a run looks at its **newest
+  500 listings** (up to 20 pages, paced) — a pasted sort or page number is overridden; a search
+  that gains more than that between two runs loses the rest (the owner is told via Sentry). A
+  protected site is read as its first page only (e.g. av.by's 25 «актуальные»); a page with nothing
+  seen before tells the owner the same way, and each page may be paid. A run fetches a search
+  once, however many users watch it, and a new search past its site group's daily paid-credit
+  budget is refused — one already watched never is.
 - Events: **new listings, price changes and removals**. New ones arrive as **one card per listing**: photos (up to 10, as an album),
   title, description, price in both currencies (or as the site words it — a salary range), address, the source's own facts (area, plot,
   rooms, year, amenities…), seller, when it was bumped, the link, and **which of the reader's
@@ -172,7 +177,7 @@ is per subscription (a new subscriber gets a baseline, not a flood).
   every run is how an alert channel stops being read; the recovery line is how the owner learns a
   fix worked. Recovery needs a successful poll, not merely the absence of a failure verdict — that
   verdict needs at least three polls, so a source with fewer subscriptions is neither reported nor
-  given the reprieve above (PRODUCT_PLAN.md § Технический бэклог). The state lives in the
+  given the reprieve above (accepted — PRODUCT_PLAN.md, closed item «Алерт о лежащем источнике…»). The state lives in the
   process, so a restart re-announces an ongoing outage as new.
 - **Source with no subscribers:** stop scraping it and purge its data.
 

@@ -24,6 +24,8 @@ SHORT="${SHA:0:7}"
 
 echo "deploy: checking out ${SHORT}"
 git -C "$REPO_DIR" fetch --quiet origin
+# TODO [L]: any fetched sha with an image deploys — dev or an old build too. Require
+# `merge-base --is-ancestor "$SHA" origin/main` so a leaked CD key cannot ship unreleased code.
 git -C "$REPO_DIR" checkout --quiet --force "$SHA"
 
 # Pin the image built for this very commit (immutable tag). The tag committed in the manifest

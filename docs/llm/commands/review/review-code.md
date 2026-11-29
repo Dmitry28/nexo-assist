@@ -39,12 +39,11 @@ git ls-files -- <path-or-glob>
 Skip the Process Checks rows that need a diff or PR artifacts (commit messages, PR title + body,
 CI); routing, Pattern Check and Output Format are unchanged.
 
-For § Whole-Change Pass, also **read the changed files in full** — that pass judges the final
-state as a whole, which a diff cannot show.
-
 ## Rules
 
-Apply all rules from [docs/llm/rules/code-review.md](../../rules/code-review.md).
+Apply all rules from [docs/llm/rules/code-review.md](../../rules/code-review.md). For its
+§ Whole-Change Pass, **read the changed files in full** — that pass judges the final state as a
+whole, which a diff cannot show.
 
 ## Before emitting the report
 

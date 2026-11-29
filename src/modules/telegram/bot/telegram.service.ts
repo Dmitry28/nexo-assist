@@ -18,7 +18,8 @@ import { TelegramHandlers } from './telegram.handlers';
  * Owns the bot lifecycle (long-polling). Handlers live in TelegramHandlers.
  *
  * Stays disabled without a token or under tests, so CI and e2e never touch the
- * network. Long-polling suits local/dev; switch to webhook on k8s later.
+ * network. Long polling allows one receiver per token, hence one replica; webhook delivery
+ * comes with horizontal scaling (PRODUCT_PLAN.md decisions, «Bot transport»).
  */
 @Injectable()
 export class TelegramService implements OnModuleInit, OnApplicationShutdown {

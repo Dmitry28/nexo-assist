@@ -84,6 +84,8 @@ function toListing(unit: RawUnit, project: string | undefined, url: string): Lis
     priceByn: asPrice(unit.price, { minorUnits: false }),
     address: project,
     listTime: '',
+    // TODO [L]: built by concatenation — a path not starting with `/` changes the host. Resolve
+    // with `new URL(path, base)` + matchesHost, as idriver leadPhoto.
     // Photo paths carry Cyrillic file names — encoded, or Telegram can't fetch them.
     images: asTexts(asArray<unknown>(unit.photos)).map((path) =>
       encodeURI(`https://${HOST}${path}`),

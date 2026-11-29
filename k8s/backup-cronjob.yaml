@@ -31,6 +31,8 @@ spec:
     spec:
       # One retry: a transient network blip should not skip a night.
       backoffLimit: 1
+      # TODO [L]: no activeDeadlineSeconds — with concurrencyPolicy Forbid a hung pg_dump blocks
+      # every later night; a failed dump also leaves its `.part`, which retention never removes.
       template:
         spec:
           restartPolicy: Never

@@ -12,6 +12,8 @@ import { AppModule } from './app.module';
 import { configureApp } from './app.setup';
 import type { AppConfig } from './config/configuration';
 import configuration from './config/configuration';
+// TODO [L]: SENTRY_FLUSH_MS is app-level Sentry config — move it out of the telegram feature
+// module so the bootstrap does not depend on a feature module for it.
 import { SENTRY_FLUSH_MS } from './modules/telegram/report';
 
 async function bootstrap(): Promise<void> {

@@ -48,6 +48,8 @@ function toListing(card: HTMLElement): Listing | undefined {
   const [city, seller, date] = card.querySelectorAll('.dop span').map((span) => elementText(span));
   return {
     externalId: id,
+    // TODO [L]: host-check this source-controlled href before it goes into `<a href>`, as
+    // kufar.parser `link()` and av-by do — `new URL` keeps an absolute off-host or non-http one.
     link: new URL(href, `https://${HOST}`).toString(),
     title: elementText(card.querySelector('[itemprop="name"]')) ?? UNTITLED_LISTING,
     description: elementText(card.querySelector('.part_txt')),

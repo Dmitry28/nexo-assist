@@ -17,6 +17,8 @@ export function configureApp(app: NestExpressApplication): void {
   // Trust exactly one proxy hop (k8s ingress / LB) so req.ip is the real client —
   // ThrottlerGuard keys rate limits by it and pino logs it. Never `true`: that
   // would let any client spoof its IP via X-Forwarded-For.
+  // TODO [L]: there is no ingress/LB yet (ClusterIP, long polling) — the trusted hop does not
+  // exist, so X-Forwarded-For sets req.ip in-cluster. Disable until an ingress lands.
   app.set('trust proxy', 1);
 
   app.use(helmet());

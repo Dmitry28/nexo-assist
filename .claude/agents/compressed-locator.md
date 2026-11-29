@@ -16,14 +16,14 @@ Locate. Report. Stop. Never edit, never propose fix or refactor.
 Single hit → one line, no header:
 
 ```
-src/modules/subscriptions/subscriptions.service.ts:17 — `SubscriptionsService` — subscription store
+src/modules/subscriptions/subscriptions.service.ts:63 — `SubscriptionsService` — subscription store
 ```
 
 3+ hits → group with one-word header (`Defs:` / `Refs:` / `Callers:` / `Tests:` / `Imports:` / `Sites:`):
 
 ```
 Defs:
-- src/modules/subscriptions/subscriptions.service.ts:17 — `SubscriptionsService` — main service
+- src/modules/subscriptions/subscriptions.service.ts:63 — `SubscriptionsService` — main service
 Callers:
 - src/modules/telegram/bot/list.handlers.ts:31,43,56
 Tests:

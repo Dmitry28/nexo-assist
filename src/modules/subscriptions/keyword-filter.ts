@@ -24,6 +24,8 @@ export function parseKeywords(text: string): string[] | null {
     if ([...kept, phrase].join(SEPARATOR).length > MAX_KEYWORDS_CHARS) break;
     kept.push(phrase);
   }
+  // TODO [L]: a first phrase over MAX_KEYWORDS_CHARS also lands here, and the user is told no
+  // words were found — tell «too long» apart from «empty» (list.handlers.ts replies).
   return kept.length > 0 ? kept : null;
 }
 
