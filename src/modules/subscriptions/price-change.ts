@@ -1,3 +1,4 @@
+import { asRecord } from '@/modules/sources/scraping/next-data';
 import type { Listing } from '@/modules/sources/source-adapter';
 
 /**
@@ -33,8 +34,9 @@ const optionalNumber = (value: unknown): value is number | undefined =>
 
 /** A stored snapshot, or undefined for a row that has none or one this code cannot read. */
 export function asSnapshot(value: unknown): ListingSnapshot | undefined {
-  if (typeof value !== 'object' || value === null) return undefined;
-  const { link, title, priceByn, priceUsd, priceText } = value as Record<string, unknown>;
+  const record = asRecord(value);
+  if (record === undefined) return undefined;
+  const { link, title, priceByn, priceUsd, priceText } = record;
   if (typeof link !== 'string' || typeof title !== 'string') return undefined;
   if (!optionalNumber(priceByn) || !optionalNumber(priceUsd)) return undefined;
   if (priceText !== undefined && typeof priceText !== 'string') return undefined;

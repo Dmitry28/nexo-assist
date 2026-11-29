@@ -21,7 +21,7 @@ const NOTICE_PATH = /^\/uploads\/files\/materialy\/.+\.(pdf|docx?)$/i;
  * site mixes http/https, which must not re-announce the archive — and the longest title wins.
  *
  * NOTE: the page is roughly newest-on-top (an older notice was seen pinned first) and grows by
- * ~40 a year; the window keeps the top 150, right while new notices are added at the top.
+ * ~40 a year; the window keeps the top MAX_LISTINGS, right while new notices are added at the top.
  * A removed notice is just archived — nothing to report. No notices at all is a layout change.
  */
 export function parsePage(html: string): Omit<SearchPage<never>, 'next'> {

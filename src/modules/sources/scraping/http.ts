@@ -13,6 +13,7 @@ export const MAX_HTML_LENGTH = 5 * 1024 * 1024;
 // is issued — see fetchFollowingHost. A small cap guards against redirect loops.
 const MAX_REDIRECTS = 5;
 const REDIRECT_STATUSES = new Set([301, 302, 303, 307, 308]);
+const BODY_KEEPING_REDIRECTS = new Set([307, 308]);
 
 // NOTE: a browser UA + ru locale is enough for kufar/realt to serve the SSR __NEXT_DATA__ — no Puppeteer.
 const HEADERS = {
@@ -98,6 +99,9 @@ async function fetchFollowingHost({
     } catch (err) {
       throw new SourceUnavailableError(`request failed for ${currentUrl}`, { cause: err });
     }
+    // TODO [L]: cancel bodies we never read (`await res.body?.cancel()`) — here on a followed hop,
+    // below before each throw, and on a provider's non-2xx (providers.ts): undici holds the
+    // connection until GC, the reason photo-upload.ts already cancels.
     if (!REDIRECT_STATUSES.has(res.status)) return res;
     if (hop >= MAX_REDIRECTS) throw new Error(`Too many redirects for ${url}`);
     const location = res.headers.get('location');
@@ -116,9 +120,11 @@ async function fetchFollowingHost({
     // normalization is routine and would make a query check fire on healthy searches.
     if (pinPath && searchPath(next) !== searchPath(url)) throw new SearchRewrittenError(url, next);
     currentUrl = next;
-    // A 3xx after POST is followed as GET — the body belongs to the original verb.
-    currentMethod = 'GET';
-    currentBody = undefined;
+    // 301/302/303 re-send as GET without the body; 307/308 keep both (RFC 9110 § 15.4).
+    if (!BODY_KEEPING_REDIRECTS.has(res.status)) {
+      currentMethod = 'GET';
+      currentBody = undefined;
+    }
   }
 }
 
@@ -137,6 +143,8 @@ async function fetchFollowingHost({
  * redirects mean "not your search" (realt). Opt-in: kufar legitimately redirects
  * `www.kufar.by/l/…` to `re.kufar.by/listings?…`, a different path for the same search.
  */
+// TODO [L]: fetchHtml/fetchJson re-declare fetchPinned's options to forward them — one options
+// type with Omit/Pick would keep the three in step.
 export async function fetchHtml({
   url,
   host,

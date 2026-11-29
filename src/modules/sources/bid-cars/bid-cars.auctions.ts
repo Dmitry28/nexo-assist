@@ -153,6 +153,8 @@ async function iaaiLots(filters: AuctionFilters, keyword: string): Promise<Listi
 
 function copartUrl(filters: AuctionFilters): string {
   const filter: Record<string, string[]> = {};
+  // TODO [L]: a `"` or `\` in a pasted make/model rewrites this query (same in copart.parser
+  // searchBody) — refuse it as UnsupportedSearchError, like every other filter we cannot honour.
   if (filters.make !== undefined) filter.MAKE = [`lot_make_desc:"${filters.make}"`];
   if (filters.model !== undefined) filter.MODEL = [`lot_model_desc:"${filters.model}"`];
   if (filters.yearFrom !== undefined || filters.yearTo !== undefined) {

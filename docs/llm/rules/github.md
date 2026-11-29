@@ -49,7 +49,7 @@
 ## Fresh-Eyes Review Gate
 
 Before **every PR** and again before **every merge** (owner, 2026-11-28), review the result, the
-PR with its comments and the task in isolation — a fork given only the diff, the PR comments and
+PR with its comments and the task in isolation — a fresh, non-fork subagent given only the diff, the PR comments and
 the task, judged by the [logic-review](logic-review.md) and [code-review](code-review.md)
 criteria, with [workflow.md](workflow.md) fully followed. Then a separate pass over every `.md` the change
 touches: correct, minimal, no duplication, nothing the AI already knows
@@ -59,7 +59,7 @@ touches: correct, minimal, no duplication, nothing the AI already knows
 
 1. **Full pre-PR review**: the post-completion review
    ([workflow.md](workflow.md#post-completion-checklist) steps 4–6) over the whole branch
-   (`dev..HEAD`), then the [fresh-eyes gate](#fresh-eyes-review-gate) — the gate is that
+   (`origin/dev...HEAD`), then the [fresh-eyes gate](#fresh-eyes-review-gate) — the gate is that
    review in isolation plus the `.md` pass; both catch cross-step issues the per-step reviews miss. Then push **once** and open the PR against `dev`
    (`gh pr create --base dev`).
 2. Wait for required CI checks (`gh pr checks <n> --watch`). Then re-read the PR title and body

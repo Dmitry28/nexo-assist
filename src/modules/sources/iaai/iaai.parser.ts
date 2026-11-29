@@ -46,6 +46,8 @@ export const load = (url: string): Promise<string> => loadSearch(searchBody(url)
  * `page` (ours, 1-based) is the pager's CurrentPage (measured 2026-10-20: pages 1–3 of a Camry
  * search, 100 distinct lots each).
  */
+// TODO [L]: any other link param is dropped silently (copart without searchCriteria too), so a
+// filtered link is watched as a wider search — refuse unknown keys, as bid-cars auctionFilters.
 export function searchBody(url: string, page = pageOf(url)): Record<string, unknown> {
   const keyword = asText(new URL(url).searchParams.get('Keyword')) ?? '';
   return {

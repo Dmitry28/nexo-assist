@@ -64,6 +64,8 @@ function toListing(row: string, complex: string): Listing | undefined {
     priceByn: asPrice(field(cells, 'ЦЕНА квартиры'), { minorUnits: false }),
     address: complex,
     listTime: '',
+    // TODO [L]: built by concatenation — a path not starting with `/` changes the host. Resolve
+    // with `new URL(path, base)` + matchesHost, as idriver leadPhoto.
     images: image ? [`https://${HOST}${image}`] : [],
     details: listingDetails(
       detail('Площадь', area, 'м²'),

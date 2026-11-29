@@ -31,8 +31,7 @@ npm run check:dead-code # knip — unused files/exports/dependencies
 ```
 
 Before claiming a task done, run the full checks of
-[/verify-task-result](commands/check/verify-task-result.md#step-2--full-checks) — e2e included:
-`npm test` skips it, and typecheck does not catch a stale e2e assertion.
+[/verify-task-result](commands/check/verify-task-result.md#step-2--full-checks), e2e included.
 
 ## Key Files
 

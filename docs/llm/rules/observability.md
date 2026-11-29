@@ -13,8 +13,8 @@ deliberate `process.exit` does not, see below.
 a retryable network blip, a user who blocked the bot. An issue nobody acts on trains everyone to
 ignore the next one.
 
-The tags (`kind` / `action` / `op`) are closed unions in `report.ts` — add a value there rather than
-passing a new string, and keep deriving `kind` from the error **type**, never from its message.
+The `action` / `op` tags are closed unions in `report.ts` — add a value there rather than passing
+a new string. `kind` is derived there from the error **type**, never from its message.
 Why each exists and how it fits the four alert levels:
 [PRODUCT_TECH.md § Как узнаём об ошибках](../../PRODUCT_TECH.md).
 

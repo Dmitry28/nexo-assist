@@ -47,7 +47,8 @@ export class Subscription {
   baselinedAt: Date | null;
 
   /** When the subscription was paused. null = active; set = skipped by the scheduler
-   * (e.g. auto-paused after the user blocked the bot). Cleared when the user re-adds it. */
+   * (e.g. auto-paused after the user blocked the bot). Cleared by ▶️ or by re-sending the URL
+   * (SubscriptionsService.revive). */
   @Column({ type: 'timestamptz', nullable: true })
   pausedAt: Date | null;
 

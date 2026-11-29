@@ -15,7 +15,8 @@ export class User {
   @PrimaryGeneratedColumn('uuid')
   id: string;
 
-  // NOTE: bigint (Telegram ids exceed int4) transformed to number — see Subscription.
+  // NOTE: bigint (Telegram ids exceed int4) transformed to number — safe: Telegram keeps ids
+  // within 52 bits, inside Number's exact-integer range.
   @Column({
     type: 'bigint',
     unique: true,

@@ -3,7 +3,7 @@
 # nexo-assist
 
 Telegram listing-watch bot: paste a search link from a supported site (kufar, realt, av.by, bid.cars and
-more) and get new listings on a schedule. Built on a production-ready [NestJS](https://nestjs.com) 11
+more) and get new listings on a schedule. Built on a production-ready [NestJS](https://nestjs.com) 12
 base: validated config, structured logging, global error handling, OpenAPI docs,
 health checks, and a full lint/format/test pipeline. Product spec:
 [docs/PRODUCT.md](docs/PRODUCT.md).
@@ -52,7 +52,7 @@ source) — Telegram takes it only by hand, through @BotFather's `/setuserpic`.
 
 ## Requirements
 
-- Node.js >= 24 (see `.nvmrc`)
+- Node.js >= 24.15 (see `.nvmrc`)
 - npm
 
 ## Getting started

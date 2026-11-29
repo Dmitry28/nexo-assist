@@ -29,7 +29,8 @@ export class SeenListing {
   /**
    * The listing as last recorded — what a price change is measured against (price-change.ts).
    * NULL until a poll fills it: rows from before snapshots, and baseline rows (the baseline may
-   * skip item pages, so its prices would be partial). Read it through `asSnapshot`.
+   * skip item pages, so its prices would be partial) — except a watched listing's, whose page is
+   * read whole (WatchService.baseline). Read it through `asSnapshot`.
    */
   @Column({ type: 'jsonb', nullable: true })
   snapshot: ListingSnapshot | null;
