@@ -65,8 +65,10 @@ describe('SourceRequestsService', () => {
     expect(requestHost('https://www.Example.com/a?b=1')).toBe('example.com');
   });
 
-  it('publishes a link without its login or fragment, as code (no @-mention pings)', () => {
-    expect(publicLink('https://u:p@site.by/s?q=@bob#x')).toBe('`https://site.by/s?q=@bob`');
+  it('publishes a link without login, fragment or query values, as code (no @-pings)', () => {
+    expect(publicLink('https://u:p@site.by/@bob/s?q=1&token=x&q=2#x')).toBe(
+      '`https://site.by/@bob/s?q=&token=`',
+    );
   });
 
   it('opens one labelled issue per new site, with the link and no user', async () => {
@@ -75,7 +77,7 @@ describe('SourceRequestsService', () => {
     const [post] = posts();
     expect(post.url).toMatch(/\/issues$/);
     expect(post.body).toMatchObject({ title: requestTitle('example.com'), labels: [LABEL] });
-    expect(post.body.body).toContain('`https://www.example.com/s?q=1`');
+    expect(post.body.body).toContain('`https://www.example.com/s?q=`');
   });
 
   it('adds a later link to the open issue as a comment, up to the sample cap', async () => {
@@ -107,11 +109,11 @@ describe('SourceRequestsService', () => {
     await expect(service.request('https://example.com/a', 7)).resolves.toBe(true);
   });
 
-  it('files the same link once a day', async () => {
+  it('files the same published link once a day — query values do not make it new', async () => {
     github();
     const service = build();
-    await service.request('https://example.com/a', 7);
-    await service.request('https://example.com/a', 7);
+    await service.request('https://example.com/a?q=1', 7);
+    await expect(service.request('https://example.com/a?q=2', 7)).resolves.toBe(true);
     expect(posts()).toHaveLength(1);
   });
 

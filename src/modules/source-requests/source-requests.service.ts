@@ -5,6 +5,7 @@ import { LessThan } from 'typeorm';
 import type { Repository } from 'typeorm';
 import { fetch } from 'undici';
 
+import { stripWww } from '@/common/url';
 import type { AppConfig } from '@/config/configuration';
 import configuration from '@/config/configuration';
 import { SourceRegistry } from '@/modules/sources/source-registry';
@@ -36,19 +37,21 @@ interface Issue {
 }
 
 /** A site's name for its request: `www.` is the same site. Throws on a malformed URL. */
-export const requestHost = (url: string): string => new URL(url).hostname.replace(/^www\./, '');
+export const requestHost = (url: string): string => stripWww(new URL(url).hostname);
 
 export const requestTitle = (host: string): string => `Source request: ${host}`;
 
 /**
- * The link as published: without a login or a fragment, and as code — the repo is public, and a
- * bare `@name` in it would ping that GitHub user.
+ * The link as published — the repo is public: no login or fragment, and query keys without their
+ * values (a value can be a token, an email or a session id; the keys show the search's shape, and
+ * the full link stays in our database). As code, so a bare `@name` does not ping that user.
  */
 export const publicLink = (url: string): string => {
   const link = new URL(url);
   link.username = '';
   link.password = '';
   link.hash = '';
+  for (const key of new Set(link.searchParams.keys())) link.searchParams.set(key, '');
   return `\`${link.href.replaceAll('`', '%60')}\``;
 };
 
@@ -143,7 +146,9 @@ export class SourceRequestsService {
 
   private async file(url: string, token: string): Promise<boolean> {
     this.rollDay();
-    if (this.filed.has(url)) return true;
+    // Keyed by the published text: links differing only in query values are one sample.
+    const link = publicLink(url);
+    if (this.filed.has(link)) return true;
     if (this.linksToday >= MAX_LINKS_PER_DAY) {
       this.logger.warn(`Source request not handled — ${MAX_LINKS_PER_DAY} links today`);
       return false;
@@ -151,7 +156,6 @@ export class SourceRequestsService {
     this.linksToday++;
     try {
       const host = requestHost(url);
-      const link = publicLink(url);
       const issue = await this.findRequest(host, token);
       if (issue?.state === 'closed') return false;
       if (issue) {
@@ -173,7 +177,7 @@ export class SourceRequestsService {
         this.createdToday++;
         this.logger.log(`Source request filed: ${host}`);
       }
-      this.filed.add(url);
+      this.filed.add(link);
       return true;
     } catch (err) {
       this.logger.warn({ err }, 'Source request failed');
