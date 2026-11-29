@@ -2,6 +2,13 @@
 // sit in Minsk. Set here, before anything caches it.
 process.env.TZ = 'UTC';
 
+// NOTE: run through the npm scripts (`npm test -- <file>`), never a bare `npx jest`. NestJS 12
+// ships ESM-only packages; the app and these specs are CommonJS and reach them through Node's
+// `require(esm)`, which Jest only supports under `--experimental-vm-modules` (set in the scripts
+// and shared by test/jest-e2e.json, which as JSON cannot carry this comment). Without the flag
+// every suite that imports `@nestjs/*` fails to load. The flag prints an ExperimentalWarning on
+// each run — expected, not a problem.
+
 /** @type {import('ts-jest').JestConfigWithTsJest} */
 module.exports = {
   moduleFileExtensions: ['js', 'json', 'ts'],
