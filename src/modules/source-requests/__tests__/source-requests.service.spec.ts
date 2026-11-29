@@ -69,6 +69,11 @@ describe('SourceRequestsService', () => {
     expect(publicLink('https://u:p@site.by/@bob/s?q=1&token=x&q=2#x')).toBe(
       '`https://site.by/@bob/s?q=&token=`',
     );
+    // A key-only segment, or a key no site would name a param, is the secret itself.
+    expect(publicLink('https://site.by/confirm?eyJhbGciOi&a=1&x%20y=2')).toBe(
+      '`https://site.by/confirm?a=`',
+    );
+    expect(publicLink('https://site.by/s?eyJhbGciOi')).toBe('`https://site.by/s`');
   });
 
   it('opens one labelled issue per new site, with the link and no user', async () => {
