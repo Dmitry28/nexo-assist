@@ -234,4 +234,19 @@ describe('fetchJson', () => {
     expect(hop?.method).toBe('GET');
     expect(hop?.body).toBeUndefined();
   });
+
+  it('keeps the method and body across a 307/308', async () => {
+    fetchMock
+      .mockResolvedValueOnce(
+        new Response(null, { status: 307, headers: { location: 'https://x.by/next' } }),
+      )
+      .mockResolvedValueOnce(new Response('ok', { status: 200 }));
+
+    await expect(
+      fetchJson({ url: 'https://x.by/search', host: 'x.by', body: '{"q":1}' }),
+    ).resolves.toBe('ok');
+    expect(fetchMock.mock.calls[1]?.[1]).toEqual(
+      expect.objectContaining({ method: 'POST', body: '{"q":1}' }),
+    );
+  });
 });
