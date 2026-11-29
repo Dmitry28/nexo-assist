@@ -1176,14 +1176,11 @@ limit)` с пересборкой. Цикл по упорядоченному с
 прогоном проверок, не по памяти). **NestJS 12 — ESM-only, но миграция проекта на ESM не
 понадобилась:** CommonJS-приложение грузит его через `require(esm)` Node 24 (боевой запуск
 `node dist/main` проверен), а Jest — с флагом `--experimental-vm-modules` (см.
-[testing.md](llm/rules/testing.md)). Держим за бортом:
+[testing.md](llm/rules/testing.md)). `@nestjs/cli` и `@nestjs/schematics` подняты на `12`
+2026-11-29 вместе с `engines.node >=24.15`: `@nestjs/cli@12` тянет `@angular-devkit/core@22`
+(Node `^24.15`), а при `engine-strict=true` в `.npmrc` `npm install` на старом Node падает.
+Держим за бортом:
 
-- **`@nestjs/cli` и `@nestjs/schematics` остаются на `11`.** Сборка и `nest start --watch` на
-  них с Nest 12 работают, так что `12` ничего функционально не даёт. Цена: `@nestjs/cli@12`
-  тянет `@angular-devkit/core@22`, которому нужен Node `^24.15`, а при `engine-strict=true` в
-  `.npmrc` `npm install` на более старом Node падает (CI и `node:24-alpine` берут свежий 24.x —
-  это ограничение рабочих машин). Поднимать вместе с `engines.node >=24.15`, когда Node
-  локально всё равно обновится.
 - **`cron` остаётся на `4.4.0` при latest `4.4.2`.** `@nestjs/schedule` пинит `cron` ровно
   (`6.1.3` и `12.0.4` — оба `4.4.0`). Вторая копия в корне даёт два несовместимых типа `CronJob`
   и `tsc` падает в `watch.scheduler.ts` (`addCronJob`). Поднимать только вместе с
@@ -1197,7 +1194,7 @@ limit)` с пересборкой. Цикл по упорядоченному с
   (`scripts/lint/check-package-versions.js`) — единственное исключение из правила «все
   зависимости через `^`». Вернуть каретку вместе с поддержкой в ts-jest и typescript-eslint.
 - **`@types/node` остаётся на `^24` при latest `26`.** Типы обязаны совпадать с рантаймом, а он
-  Node 24 (`.nvmrc`, `node:24-alpine` в `Dockerfile`, `engines.node >=24`). На 26 компилятор
+  Node 24 (`.nvmrc`, `node:24-alpine` в `Dockerfile`, `engines.node >=24.15`). На 26 компилятор
   начнёт пропускать вызовы API, которых в Node 24 нет, — ошибка уедет из сборки в прод.
   Поднимать вместе с базовым образом, одной задачей.
 
@@ -1217,9 +1214,8 @@ limit)` с пересборкой. Цикл по упорядоченному с
   Остаток — см. закрытие ниже (2026-11-28).
 - ~~**`overrides` в package.json — снять, когда догонит апстрим [L].**~~ **Закрыто 2026-11-28:**
   `@nestjs/platform-express@12` и `@nestjs/swagger@12` сами ставят `multer 2.5.0` и
-  `js-yaml 5.5.0`, оба `overrides` сняты. В `npm audit` осталось 22 moderate, high нет: цепочки
-  `jest` и `@nestjs/cli` (`glob`, `minimatch`, `rimraf`) и `gaxios`/`gcp-metadata` — транзитивно
-  через `@opentelemetry/resource-detector-gcp`.
+  `js-yaml 5.5.0`, оба `overrides` сняты. В `npm audit` осталось 21 moderate, high нет: цепочка
+  `jest` и `gaxios`/`gcp-metadata` (транзитивно через `@opentelemetry/resource-detector-gcp`).
 - **CI идёт долго, хотя сама работа — 1–2 минуты [M].** Найдено 2026-10-06. `build-and-test`
   занимает ~1,2 мин, сборка образа — 1–2 мин; всё остальное — ожидание:
   1. **Очередь раннеров GitHub.** 2026-10-05 задачи на `ubuntu-latest` четыре раза ждали раннер

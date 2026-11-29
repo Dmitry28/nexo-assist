@@ -52,7 +52,7 @@ source) — Telegram takes it only by hand, through @BotFather's `/setuserpic`.
 
 ## Requirements
 
-- Node.js >= 24 (see `.nvmrc`)
+- Node.js >= 24.15 (see `.nvmrc`)
 - npm
 
 ## Getting started
