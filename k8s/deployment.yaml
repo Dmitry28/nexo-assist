@@ -26,6 +26,9 @@ spec:
         prometheus.io/path: '/api/v1/metrics'
         prometheus.io/port: '3000'
     spec:
+      # TODO [L]: set `automountServiceAccountToken: false` (the app never calls the cluster API),
+      # and give the migrate initContainer only DATABASE_URL instead of the whole Secret — the
+      # backup CronJob's least-privilege env is the precedent.
       # Pod-level hardening.
       securityContext:
         runAsNonRoot: true
@@ -112,7 +115,6 @@ spec:
             httpGet:
               path: /api/v1/health/live
               port: http
-            initialDelaySeconds: 10
             periodSeconds: 15
             timeoutSeconds: 3
             failureThreshold: 3
@@ -122,7 +124,6 @@ spec:
             httpGet:
               path: /api/v1/health/ready
               port: http
-            initialDelaySeconds: 5
             periodSeconds: 10
             timeoutSeconds: 3
             failureThreshold: 3
