@@ -65,15 +65,10 @@ describe('SourceRequestsService', () => {
     expect(requestHost('https://www.Example.com/a?b=1')).toBe('example.com');
   });
 
-  it('publishes a link without login, fragment or query values, as code (no @-pings)', () => {
-    expect(publicLink('https://u:p@site.by/@bob/s?q=1&token=x&q=2#x')).toBe(
-      '`https://site.by/@bob/s?q=&token=`',
+  it('publishes a link without login, query or fragment, as code (no @-pings)', () => {
+    expect(publicLink('https://u:p@site.by/@bob/s?q=1&eyJhbGciOi==#x')).toBe(
+      '`https://site.by/@bob/s`',
     );
-    // A key-only segment, or a key no site would name a param, is the secret itself.
-    expect(publicLink('https://site.by/confirm?eyJhbGciOi&a=1&x%20y=2')).toBe(
-      '`https://site.by/confirm?a=`',
-    );
-    expect(publicLink('https://site.by/s?eyJhbGciOi')).toBe('`https://site.by/s`');
   });
 
   it('opens one labelled issue per new site, with the link and no user', async () => {
@@ -82,7 +77,7 @@ describe('SourceRequestsService', () => {
     const [post] = posts();
     expect(post.url).toMatch(/\/issues$/);
     expect(post.body).toMatchObject({ title: requestTitle('example.com'), labels: [LABEL] });
-    expect(post.body.body).toContain('`https://www.example.com/s?q=`');
+    expect(post.body.body).toContain('`https://www.example.com/s`');
   });
 
   it('adds a later link to the open issue as a comment, up to the sample cap', async () => {
@@ -114,7 +109,7 @@ describe('SourceRequestsService', () => {
     await expect(service.request('https://example.com/a', 7)).resolves.toBe(true);
   });
 
-  it('files the same published link once a day — query values do not make it new', async () => {
+  it('files the same published link once a day — the query does not make it new', async () => {
     github();
     const service = build();
     await service.request('https://example.com/a?q=1', 7);

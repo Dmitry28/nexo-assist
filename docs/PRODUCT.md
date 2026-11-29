@@ -160,7 +160,7 @@ is per subscription (a new subscriber gets a baseline, not a flood).
 - **A site we do not support** — the link is refused and filed as a GitHub issue «Source request:
   <site>» (label `source-request`) for the owner to have the parser added: one issue per site,
   later links as comments (up to 5 samples), at most 10 new issues a day. The issue carries the
-  link (minus any login and the query values), never who sent it; a site whose issue the owner closed is not filed again — the repo is public. The user is told the request was passed on only
+  link (minus any login and the query), never who sent it; a site whose issue the owner closed is not filed again — the repo is public. The user is told the request was passed on only
   when it was (`GITHUB_ISSUES_TOKEN` set and GitHub answered) — and then remembered in our database
   (who, which link; never in the issue), and told once by the daily run when a source reads that
   link («✅ Хорошая новость: теперь я умею следить за…», resend to subscribe); the request is then deleted — or after 180 days

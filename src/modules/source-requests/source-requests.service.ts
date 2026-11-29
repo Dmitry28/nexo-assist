@@ -41,30 +41,18 @@ export const requestHost = (url: string): string => stripWww(new URL(url).hostna
 
 export const requestTitle = (host: string): string => `Source request: ${host}`;
 
-// A query key as sites name them — anything else (a bare `?<token>`) is a value in disguise.
-const PARAM_NAME = /^[\w.[\]-]{1,40}$/;
-
 // TODO [L]: a secret in the path (`/reset/<token>`) is still published.
 /**
- * The link as published — the repo is public: no login or fragment, and only plain query keys,
- * without their values (a value can be a token, an email or a session id; the keys show the
- * search's shape, and the full link stays in our database). As code, so a bare `@name` does not
- * ping that user.
+ * The link as published — the repo is public: no login, query or fragment (any part of a query can
+ * be a token, an email or a session id, and telling names from secrets is guesswork; the full link
+ * stays in our database). As code, so a bare `@name` does not ping that user.
  */
 export const publicLink = (url: string): string => {
   const link = new URL(url);
   link.username = '';
   link.password = '';
+  link.search = '';
   link.hash = '';
-  const keys = new Set(
-    link.search
-      .slice(1)
-      .split('&')
-      .filter((pair) => pair.includes('='))
-      .map((pair) => pair.slice(0, pair.indexOf('=')))
-      .filter((key) => PARAM_NAME.test(key)),
-  );
-  link.search = [...keys].map((key) => `${key}=`).join('&');
   return `\`${link.href.replaceAll('`', '%60')}\``;
 };
 
@@ -159,7 +147,7 @@ export class SourceRequestsService {
 
   private async file(url: string, token: string): Promise<boolean> {
     this.rollDay();
-    // Keyed by the published text: links differing only in query values are one sample.
+    // Keyed by the published text: links differing only in the query are one sample.
     const link = publicLink(url);
     if (this.filed.has(link)) return true;
     if (this.linksToday >= MAX_LINKS_PER_DAY) {
