@@ -50,4 +50,12 @@ describe('bid.cars auctionFilters', () => {
       UnsupportedSearchError,
     );
   });
+
+  it('refuses an object built-in passed as a value', () => {
+    const base = 'https://bid.cars/ru/search/results';
+    expect(() => auctionFilters(`${base}?auction-type=constructor`)).toThrow(
+      UnsupportedSearchError,
+    );
+    expect(() => auctionFilters(`${base}?type=__proto__`)).toThrow(UnsupportedSearchError);
+  });
 });

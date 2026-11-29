@@ -157,7 +157,12 @@ function toListing(lot: Record<string, unknown>): Listing {
     current === undefined ? undefined : `Текущая ставка: ${current}`,
     buyNow === undefined ? undefined : `Купить сейчас: ${buyNow}`,
   ].filter((line) => line !== undefined);
-  const when = auctionMs === undefined ? undefined : new Date(auctionMs).toISOString().slice(0, 10);
+  // A finite number can still be out of Date's range — toISOString would throw on it.
+  const auctionDate = auctionMs === undefined ? undefined : new Date(auctionMs);
+  const when =
+    auctionDate === undefined || Number.isNaN(auctionDate.getTime())
+      ? undefined
+      : auctionDate.toISOString().slice(0, 10);
   return {
     externalId: id,
     link: `https://${HOST}/lot/${id}${slug === undefined ? '' : `/${slug}`}`,

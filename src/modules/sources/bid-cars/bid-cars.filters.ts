@@ -58,13 +58,13 @@ export function auctionFilters(url: string): AuctionFilters {
   if (unknown.length > 0) throw new UnsupportedSearchError(url, unknown);
 
   const type = named(params.get('type'));
-  const vehicle = type === undefined ? undefined : VEHICLE_TYPES[type.toLowerCase()];
+  const vehicle = type === undefined ? undefined : lookup(VEHICLE_TYPES, type);
   if (type !== undefined && vehicle === undefined) {
     throw new UnsupportedSearchError(url, [`type=${type}`]);
   }
 
   const house = named(params.get('auction-type')) ?? 'All';
-  const houses = HOUSES[house.toLowerCase()];
+  const houses = lookup(HOUSES, house);
   if (houses === undefined) throw new UnsupportedSearchError(url, [`auction-type=${house}`]);
 
   const status = asText(params.get('status'));
@@ -113,3 +113,9 @@ function bound(url: string, params: URLSearchParams, key: string): number | unde
   if (value === undefined) throw new UnsupportedSearchError(url, [key]);
   return value;
 }
+
+// A pasted value is a key here — own keys only, or `constructor` would pass as a known value.
+const lookup = <T>(table: Record<string, T>, value: string): T | undefined => {
+  const key = value.toLowerCase();
+  return Object.hasOwn(table, key) ? table[key] : undefined;
+};

@@ -129,7 +129,9 @@ function toListing(advert: RawAdvert): Listing | undefined {
 
 // The main photo's jpg: `big` is .avif, which Telegram does not show.
 function photo(advert: RawAdvert): string[] {
-  const photos = asArray<Record<string, unknown>>(advert.photos) ?? [];
+  const photos = (asArray<unknown>(advert.photos) ?? [])
+    .map(asRecord)
+    .filter((p) => p !== undefined);
   const main = photos.find((p) => p.main === true) ?? photos[0];
   const url = asText(asRecord(main?.medium)?.url);
   return url === undefined ? [] : [url];
