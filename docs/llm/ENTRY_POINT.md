@@ -2,7 +2,7 @@
 
 ## About
 
-**nexo-assist** — a Telegram listing-watch bot (kufar/realt and more) on a NestJS 11 base. New features live in `src/modules/<feature>/`, mirroring an existing module. Product spec: [docs/PRODUCT.md](../PRODUCT.md).
+**nexo-assist** — a Telegram listing-watch bot (kufar/realt and more) on a NestJS 12 base. New features live in `src/modules/<feature>/`, mirroring an existing module. Product spec: [docs/PRODUCT.md](../PRODUCT.md).
 
 ## Project Docs (`docs/`)
 

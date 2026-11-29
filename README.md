@@ -32,7 +32,7 @@ source) — Telegram takes it only by hand, through @BotFather's `/setuserpic`.
 
 | Concern       | Choice                                              |
 | ------------- | --------------------------------------------------- |
-| Framework     | NestJS 11 (Express)                                 |
+| Framework     | NestJS 12 (Express)                                 |
 | Language      | TypeScript 6 (strict)                               |
 | Config        | `@nestjs/config` + `class-validator` env validation |
 | Logging       | `nestjs-pino` (pretty in dev, JSON in prod)         |
