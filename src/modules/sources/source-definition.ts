@@ -138,7 +138,7 @@ interface SinglePageDefinition<Id extends string> extends CommonDefinition<Id> {
   /**
    * An item-page visit for a field the list lacks (gcn's price). A listing whose visit fails is
    * held back this run — delivered, it would be marked seen and never come back with the field —
-   * and retried next poll. Every item, every poll (PRODUCT_PLAN.md § Фаза 5.6, 2б).
+   * and retried next poll. Every item, every poll (PRODUCT_PLAN.md § Phase 5.6, 2b).
    */
   enrich?: (listing: Listing, get: Get) => Promise<Listing>;
   parse(html: string, ctx: PageContext): Omit<SearchPage<never>, 'next'>;

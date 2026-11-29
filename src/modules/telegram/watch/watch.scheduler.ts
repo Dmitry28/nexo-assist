@@ -145,7 +145,7 @@ export class WatchScheduler implements OnModuleInit, OnModuleDestroy {
   async runDaily(): Promise<void> {
     // Skip rather than queue: whatever is polling covers the same subscriptions, and a
     // WATCH_CRON firing faster than a run lasts would otherwise stack parallel runs.
-    // The owner is told, because a warn stays inside the process (PRODUCT_PLAN.md § бэклог).
+    // The owner is told, because a warn stays inside the process (PRODUCT_PLAN.md § Tech backlog).
     const slot = this.status.tryStartPolling();
     if (slot.claim === 'busy') {
       this.logger.warn('Watch run skipped — a poll is already in progress');

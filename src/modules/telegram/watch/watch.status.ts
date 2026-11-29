@@ -16,8 +16,8 @@ import { Injectable } from '@nestjs/common';
  * healthy one is shorter — a full kufar walk of 500 takes ~2 min, the other sources under one. That
  * is a ceiling, not a target, and the margin shrinks as subscriptions grow — so the run logs how
  * long it took, rather than leaving the arithmetic to someone's memory.
- * TODO [M]: a company's hundreds of subscriptions (PRODUCT_PLAN.md «bid.cars бесплатно и
- * массово») pass that seventy — size the threshold from the logged run times before they do.
+ * TODO [M]: a company's hundreds of subscriptions (PRODUCT_PLAN.md «bid.cars for free and at
+ * scale») pass that seventy — size the threshold from the logged run times before they do.
  */
 export const POLL_STUCK_AFTER_MS = 6 * 60 * 60 * 1000;
 
@@ -65,7 +65,7 @@ export class WatchStatus {
     // Without the reclaim the bot stops polling for good and says nothing; the caller reports
     // it, because a reclaim is always a bug. A hang here is usually *resumable* rather than
     // eternal — @grammyjs/auto-retry retries a network error indefinitely (PRODUCT_PLAN.md
-    // § Технический бэклог) — which is exactly why releasing takes a key.
+    // § Tech backlog) — which is exactly why releasing takes a key.
     const stuck = since !== undefined && Date.now() - since >= POLL_STUCK_AFTER_MS;
     if (since !== undefined && !stuck) return { claim: 'busy' };
     this.pollingSince = Date.now();
@@ -97,7 +97,7 @@ export class WatchStatus {
    * itself and /check.
    *
    * NOTE: baseline-on-subscribe is the one exception, and not by design: it fetches and writes
-   * the seen set outside the slot entirely (see PRODUCT_PLAN.md § Технический бэклог). Making
+   * the seen set outside the slot entirely (see PRODUCT_PLAN.md § Tech backlog). Making
    * it wait behind a run would break signup, so it is unthrottled for now.
    */
   get isPollInProgress(): boolean {

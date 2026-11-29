@@ -5,7 +5,7 @@ import type { HealthCheckResult } from '@nestjs/terminus';
 import { SkipThrottle } from '@nestjs/throttler';
 
 // Terminus defaults to 1s. The database is off-cluster and reached over the internet with TLS,
-// and Supabase free sleeps when idle (PRODUCT_TECH.md § Известные ограничения и что дальше) —
+// and Supabase free sleeps when idle (PRODUCT_TECH.md § Known limitations and what's next) —
 // one second does not cover a normal cold first attempt. Matches timeoutSeconds on the readiness
 // probe in k8s/deployment.yaml: a shorter inner timeout would always fire first, answering 503
 // while the orchestrator was still willing to wait.

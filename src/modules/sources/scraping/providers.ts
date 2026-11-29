@@ -85,7 +85,7 @@ interface Provider {
 const PROVIDER_MAX_MS = 60_000;
 
 /**
- * The paid rungs, in order of their free tiers (PRODUCT_PLAN.md § «Платная ступень»). Rendering is
+ * The paid rungs, in order of their free tiers (PRODUCT_PLAN.md § «The paid fetch tier»). Rendering is
  * asked for only when the source needs it — it is billed on top, and forcing it burned most of a
  * month's tier in the prototype.
  */
