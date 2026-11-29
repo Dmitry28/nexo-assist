@@ -49,67 +49,10 @@ backups on the free tier (checked in the panel), so a nightly `pg_dump` from the
 
 Things found along the way but not blocking are in the backlog below or as a `TODO` in the code.
 
-**In progress now (as of 2026-10-21)** — where to continue from:
+**Next up** — where to continue from:
 
-0. ~~**[H] Watching a kufar-travel listing is broken by the site.**~~ **Fixed 2026-10-21:** since
-   that day `travel.kufar.by/vi/<id>` answers 301 to `www.kufar.by/item/<id>` — the same listing
-   page (`adView`, "Ad is not found" on a removed one), so `item.host: 'kufar.by'` lets the redirect
-   through within the domain; links and subscriptions were not changed. The link
-   `www.kufar.by/item/<id>` (which the user now sees after the redirect) is read by kufar as a
-   listing.
-
-1. **The 2026-10-21 run (06:00 UTC) has been read** — the first on all of the 2026-10-20 code: 43
-   subscriptions in 22 min, **0 failures**, new items for 17. The log now names the ladder tier and
-   the remaining credits:
-   - Copart answered **for free** directly from Hetzner (`copart.com via plain`, 3 pages) — Imperva
-     does not always let requests through; the paid tier remains as a reserve.
-   - **ZenRows: 130 credits left** (bamper 8 pages, av.by 2, idriver 1 — ~125 per run); after that
-     the geo pool goes to Scrape.do (990) and ScrapeOps (435) until the reset on 2026-11-03.
-   - The main idriver photo is a 404 for 21 cards; not ours (Phase 5.6, "Photos by URL only").
-   - Requests for new sites work in prod since 2026-10-21 (`request filed: true`, a comment in the
-     test #209 — the owner closes it). They did not work because of a secret key with a dot —
-     DEPLOY.md.
-   - Refusal texts for an unknown site are politer and shorter (owner, #213).
-
-2. **The 2026-10-20 run (06:00 UTC) has been read** — the first after the 2026-10-15…19 releases:
-   43 subscriptions in 20 min, 1 failure; kufar without 429s and incomplete results, gsz fixed,
-   av.by — through the free Belarusian proxy. Open, by importance:
-   - **The owner's bid.cars subscription fails every day** (`UnsupportedSearchError`: mileage,
-     engine volume and `start-code` filters that Copart/IAAI do not have). A new such subscription
-     is rejected, while the daily run counted this as a failure — after 5 runs, "проверьте
-     ссылку". Done 2026-10-20: the run immediately pauses such a subscription with a reason (and
-     the kufar-travel hotel likewise). **Then — the owner's decision "all links must work for
-     us":** mileage, engine volume and `start-code` are applied to the downloaded lots themselves
-     (`auction-lot.ts`), the subscription works. IAAI was checked live (28 → 20 lots); the Copart
-     fields (`egn`, `lcd`) — not yet: the home IP got an Imperva stub after the run before the
-     release.
-   - **idriver sends the whole model catalog** — dozens of parts a day (2026-10-20: 48 on the page,
-     38 from yesterday). An idriver link does not narrow down to a part; the prototype filtered
-     with the owner's hard-coded part list (`idriver-part-filter.ts`), and the filter was lost in
-     the port. The solution — a common per-subscription word filter (Phase 7, "Post-filters"),
-     done 2026-10-20: the owner sets their own parts on the idriver subscription.
-   - idriver and bamper did not get through the free proxy from the server — ~10 paid ZenRows
-     requests (~100 credits of 200 per day); for idriver "Page window overflowed".
-   - **Copart/IAAI measured from the server 2026-10-20** (a probe from a pod): IAAI directly — an
-     Imperva stub, through the Oracle proxy — works (switched to the proxy). **Copart is closed to
-     all our IPs** (Hetzner and Oracle — an Imperva stub). The bid.cars fallback path now returns
-     the lots of the auction that answered, instead of failing entirely. **Copart opened
-     2026-10-20 (owner: "Copart via the paid tier"):** the ladder learned POST
-     (`fetchProtected({ post })`), carried by ScrapingAnt and ScraperAPI without a browser (1–3 s;
-     all four geo services were measured too). Lot fields measured: `egn` "2.0L 4", `lcd` "RUNS AND
-     DRIVES" / "ENGINE START PROGRAM" / "ENHANCED VEHICLES". The owner's link live: 200 lots — 107
-     Copart + 93 IAAI. IAAI is paged up to the window of 500. Copart in the credit budget — Phase
-     5.7, "The paid fetch tier". **Free US proxies for Copart — added (owner: "that's already good", all free
-     paths always come first):** 2 out of 200 got through (1%); the tier carries POST
-     (`freeProxyCountry: 'us'`, the paid pool stays global) and remembers the successful proxy. The
-     price — up to 20 s per page when unlucky. Every ladder request writes the tier to the log, and
-     a paid one — the price and remaining credits (`scrapingant: … cost 1, left 8804`).
-   - kufar daily-rental answers 429 right after a long crawl of its search (local check
-     2026-10-20: a 17-page search, then a listing page — 429, a minute later — 200). Watching a
-     daily-rental listing right after such a search will get a failure (not "removed") — tolerable
-     until it is visible in a run.
-3. Turn off the prototype (owner's decision) — why: Phase 5.6, "After all sources".
-4. **Watching a single listing** (Phase 7, "Favorites"): kufar, realt, kufar daily-rental, rabota
+1. Turn off the prototype (owner's decision) — why: Phase 5.6, "After all sources".
+2. **Watching a single listing** (Phase 7, "Favorites"): kufar, realt, kufar daily-rental, rabota
    (2026-10-19); next — the other sites one by one.
 
 ### Phase 0 — Foundation, contracts, documentation
@@ -1260,13 +1203,9 @@ fails on an older Node. Held back:
 Findings of the end-to-end review of all other project files (root configs, `.github/`,
 `scripts/`, `k8s/`, `deploy/`, `test/`, `src/__tests__/`, docs) of **2026-09-09**:
 
-- **`LICENSE` contradicts the decision to make the repository public.** The file says «proprietary
-  and **confidential**» and forbids copying and distribution — yet the "public" visibility was
-  chosen deliberately (§ Repository visibility above), and a public GitHub repository, by GitHub's
-  own ToS, gives everyone the right to fork. "All rights reserved" on its own is consistent, but
-  the word «confidential» for published code is simply wrong. **Owner's decision**: remove
-  «confidential» and keep all-rights-reserved, or take a real license. This is a legal choice, not
-  a review fix.
+- ~~**`LICENSE` contradicts the decision to make the repository public.**~~ **Closed 2026-11-29
+  (owner):** «confidential» removed, all rights stay reserved — the source is published for viewing
+  only (GitHub's ToS still lets anyone view and fork it on GitHub).
 - ~~**`npm audit` in CI is set to `continue-on-error: true`.**~~ **Closed 2026-10-21:** all
   critical/high issues were fixed within version ranges (`npm audit fix`; the `overrides` on
   `multer` was removed — it downgraded the fixed `2.4.0` from `platform-express` to `2.3.0`), the
@@ -1300,10 +1239,12 @@ Findings of the end-to-end review of all other project files (root configs, `.gi
 - **«Объявлений сейчас: N» is a window, not the search [L].** On subscribe and in «Показать
   текущие», N is how many the bot sees (at most 500), not how many are on the site (6589 for
   «квартиры, вся РБ»). It was like this before (480); write «500+» when the window overflows.
-- **`ubuntu-latest` moves to Ubuntu 26 on 2026-10-19** (GitHub warning in the CI annotations).
-  Watch the first run after that date closely; if it breaks, pin `ubuntu-24.04`, as already done
-  for arm64. On 2026-10-19 the jobs were still running on `ubuntu-24.04` — the move is rolled out
-  gradually.
+- ~~**`ubuntu-latest` moves to Ubuntu 26 on 2026-10-19.**~~ **Closed 2026-11-29:** CI runs on
+  `ubuntu-26.04` and passes; no pin needed.
+- **kufar daily rentals answer 429 right after a long crawl of their search [L].** Measured locally
+  2026-10-20: a 17-page search, then a listing page — 429, a minute later — 200. Watching a
+  daily-rental listing right after such a search gets a failure (not "removed") — tolerable until it
+  shows in a run.
 
 Findings from the full review of `common/`, `config/`, `database/`, `health/`, `metrics/`
 **2026-09-09**:
