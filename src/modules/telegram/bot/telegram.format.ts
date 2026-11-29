@@ -190,7 +190,7 @@ function batches<T>(
  * Everything found in the run goes out in the run: the cards carry the first
  * CARDS_PER_DELIVERY and this carries the rest, so nothing is deferred to "the next check" —
  * a promise the page window could not keep, since a deferred tail can age out of it and be
- * lost (PRODUCT_PLAN.md § Технический бэклог).
+ * lost (PRODUCT_PLAN.md § Tech backlog).
  */
 export const tailBatches = (listings: Listing[], search?: string): DigestBatch<Listing>[] =>
   batches(listings, { title: '🆕 Ещё объявлений', format: formatListing, search });
@@ -226,7 +226,7 @@ export const MAX_LABEL_CHARS = 40;
  * what the reader picked on the site, in their own words, and it needs no knowledge of any
  * particular source. Single-character segments are dropped — kufar's `/l/` prefix and its like
  * carry nothing for a reader. Naming a subscription by hand is the natural upgrade and would
- * replace this (PRODUCT_PLAN.md § Фаза 7).
+ * replace this (PRODUCT_PLAN.md § Phase 7).
  */
 export function searchLabel({ source, url }: { source: string; url: string }): string {
   const site = siteName(source);
@@ -304,7 +304,7 @@ export const deadSubscriptionNotice = ({ source, url }: { source: string; url: s
   `Проверьте ссылку и пришлите её снова, если она рабочая.\n${url}`;
 
 // NOTE: user-facing text is Russian — the beta audience is the kufar.by/realt.by one.
-// Per-profile language: PRODUCT_PLAN.md § Фаза 7 «i18n».
+// Per-profile language: PRODUCT_PLAN.md § Phase 7 «i18n».
 // Built from the registered sources, so a new one appears here without an edit. One line each, in
 // /help only: a prompt listing hundreds of sites would bury the instruction it carries.
 const SITES = SOURCES.map((source) => `• ${source.host} — ${source.about}`).join('\n');

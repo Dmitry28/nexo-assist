@@ -10,7 +10,7 @@ import { TelegramService } from '@/modules/telegram/bot/telegram.service';
  * A cycle in the telegram module (handlers → scheduler → service → handlers) left
  * `TelegramService` without `TelegramHandlers` in its `design:paramtypes`, and Nest refused to
  * boot — while lint and unit specs stayed green (they import in a benign order, and
- * `import-x/no-cycle` does not fire in this eslint/plugin pair, see PRODUCT_PLAN.md § бэклог).
+ * `import-x/no-cycle` does not fire in this eslint/plugin pair, see PRODUCT_PLAN.md § Tech backlog).
  * Importing AppModule first reproduces the production order.
  */
 describe('DI wiring', () => {

@@ -88,7 +88,7 @@ start; more frequent once throttling/dedupe land).
   matched by title only. Only a reply to the prompt sets a filter — a stray message never does.
 - ▶️ and re-sending the URL are **not** the same: ▶️ only lifts the pause, so everything that
   appeared during it still arrives; re-sending re-baselines the subscription and drops that
-  backlog. The two need one semantic — PRODUCT_PLAN.md, «Технический бэклог».
+  backlog. The two need one semantic — PRODUCT_PLAN.md, «Tech backlog».
 - «Показать текущие» fetches live, so it stays off the sources while a run is in progress. It
   answers with one compact digest, not cards: it is a look at what is already there, on demand.
 - Owner-only commands (`ADMIN_TELEGRAM_ID`), silent for everyone else so they stay unadvertised:
@@ -106,7 +106,7 @@ start; more frequent once throttling/dedupe land).
   survive restarts; seen is pruned to a bounded window per subscription; per-user limit on
   **active** subscriptions (auto-paused ones don't count) + duplicate-URL guard (a link's sort,
   paging and tracking params don't make a new search — each source's own list).
-- Deployment: **single replica** (why — PRODUCT_TECH.md, «Известные ограничения»); production
+- Deployment: **single replica** (why — PRODUCT_TECH.md, «Known limitations and what's next»); production
   refuses to boot without `TELEGRAM_BOT_TOKEN`; a dead polling loop exits the process so the
   orchestrator restarts it.
 - Unsupported link → refused and filed as a source request (§ Volume and limits). A link to a
@@ -164,7 +164,7 @@ is per subscription (a new subscriber gets a baseline, not a flood).
   when it was (`GITHUB_ISSUES_TOKEN` set and GitHub answered) — and then remembered in our database
   (who, which link; never in the issue), and told once by the daily run when a source reads that
   link («✅ Хорошая новость: теперь я умею следить за…», resend to subscribe); the request is then deleted — or after 180 days
-  unanswered. Decision — PRODUCT_PLAN.md Фаза 6.
+  unanswered. Decision — PRODUCT_PLAN.md Phase 6.
 - **A link we cannot watch as sent** (a bid.cars filter we cannot apply, a kufar-travel
   hotel) is refused on subscribe; one kept from before is paused by the next run at once, with the
   same reason — not five «failures» and a false «Проверьте ссылку».
@@ -177,7 +177,7 @@ is per subscription (a new subscriber gets a baseline, not a flood).
   every run is how an alert channel stops being read; the recovery line is how the owner learns a
   fix worked. Recovery needs a successful poll, not merely the absence of a failure verdict — that
   verdict needs at least three polls, so a source with fewer subscriptions is neither reported nor
-  given the reprieve above (accepted — PRODUCT_PLAN.md, closed item «Алерт о лежащем источнике…»). The state lives in the
+  given the reprieve above (accepted — PRODUCT_PLAN.md, closed item «The alert about a down source…»). The state lives in the
   process, so a restart re-announces an ongoing outage as new.
 - **Source with no subscribers:** stop scraping it and purge its data.
 

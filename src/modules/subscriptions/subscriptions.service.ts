@@ -17,7 +17,7 @@ import type { ListingSnapshot } from './price-change';
 // (MAX_LISTINGS, sources/source-adapter.ts) so ids still reachable are never pruned.
 // NOTE: "fell out of the window" is not "gone for good" — kufar sorts by list_time, which a
 // seller's bump moves, so a listing bumped back after its row was pruned arrives as "new"
-// again. Accepted for now; see the «Технический бэклог» in docs/PRODUCT_PLAN.md.
+// again. Accepted for now; see the «Tech backlog» in docs/PRODUCT_PLAN.md.
 export const MAX_SEEN_PER_SUBSCRIPTION = 1000;
 
 // Anti-abuse: cap subscriptions per user (also keeps /list within Telegram's limits).
@@ -29,12 +29,12 @@ export const MAX_SUBSCRIPTIONS_PER_USER = 50;
 // paying providers' free tiers a month: geo — ZenRows + Scrape.do, 6000 / 30; global — ScrapingAnt,
 // 10000 less ~1000 kept for baselines and /check, / 30 — Copart's window and bid.cars's fallback cost
 // 6 a poll (1 a page, measured), so ~50 searches. One rule for everyone (owner, 2026-10-13);
-// the arithmetic — PRODUCT_PLAN.md § «Платная ступень».
+// the arithmetic — PRODUCT_PLAN.md § «The paid fetch tier».
 // TODO [M]: baselines and /check poll on top of the daily run and are not counted — the tiers
 // outside the sum (ScrapeOps and ScrapFly for geo, ScraperAPI and the ~1000 for global) are their
 // margin. Onboarding a company spends a page per subscribe even on a search already watched; past
 // ~100 subscribes a month the global pool runs dry before the month ends. Seed such a baseline
-// from the run's next fetch instead (PRODUCT_PLAN.md «bid.cars бесплатно и массово»).
+// from the run's next fetch instead (PRODUCT_PLAN.md «bid.cars for free and at scale»).
 export const DAILY_CREDIT_BUDGET: Readonly<Record<CreditPool, number>> = { geo: 200, global: 300 };
 
 /** One search on one source — what a watch run fetches once, however many users watch it. */
