@@ -19,7 +19,7 @@ import { WatchStatus } from './watch/watch.status';
  * not a dependency boundary — imports cross both ways (docs/llm/rules/architecture.md § Module Rules).
  *
  * The run does not belong here — it lives in this module only because that is how the DI cycle
- * was resolved. The split into `modules/watch`: PRODUCT_PLAN.md § Технический бэклог.
+ * was resolved. The split into `modules/watch`: PRODUCT_PLAN.md § Tech backlog.
  */
 @Module({
   imports: [SubscriptionsModule, SourcesModule, SourceRequestsModule, MetricsModule],

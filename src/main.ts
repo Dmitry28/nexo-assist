@@ -66,7 +66,7 @@ async function bootstrap(): Promise<void> {
   // helmet's emitted header and the template in @nestjs/swagger, not live). Decide which way
   // out: scope a CSP exception to this route, or drop Swagger — this app exposes two health
   // endpoints and a metrics endpoint, and `addBearerAuth` documents auth that does not exist.
-  // PRODUCT_PLAN.md § Технический бэклог carries the choice.
+  // PRODUCT_PLAN.md § Tech backlog carries the choice.
   if (!appConfig.isProduction) {
     const swaggerConfig = new DocumentBuilder()
       .setTitle('nexo-assist API')

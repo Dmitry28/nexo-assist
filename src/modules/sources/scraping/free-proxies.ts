@@ -12,7 +12,7 @@ import type { Post } from './providers';
 
 // Two public lists of free proxies per country, re-checked by their maintainers every few minutes.
 // Two because each is thin and they disagree: the proxy idriver went through on 2026-10-13 was on
-// one only an hour later. What they unlock — PRODUCT_PLAN.md § «Шаг 4а».
+// one only an hour later. What they unlock — PRODUCT_PLAN.md § «Step 4a».
 const LISTS: readonly { url: (country: string) => string; read: (body: string) => string }[] = [
   {
     url: (country) =>

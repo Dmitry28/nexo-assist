@@ -4,7 +4,7 @@ import { HOST, SEARCH_PATH, parsePage } from './gsz.parser';
 
 /**
  * gsz.gov.by — the state vacancy bank. TLS: the prototype needed its own CA bundle — see
- * PRODUCT_PLAN.md § Фаза 5.6, gsz.
+ * PRODUCT_PLAN.md § Phase 5.6, gsz.
  */
 export const gsz = defineSource({
   id: 'gsz',

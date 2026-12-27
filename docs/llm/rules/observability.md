@@ -16,11 +16,11 @@ ignore the next one.
 The `action` / `op` tags are closed unions in `report.ts` — add a value there rather than passing
 a new string. `kind` is derived there from the error **type**, never from its message.
 Why each exists and how it fits the four alert levels:
-[PRODUCT_TECH.md § Как узнаём об ошибках](../../PRODUCT_TECH.md).
+[PRODUCT_TECH.md § How we learn about errors](../../PRODUCT_TECH.md).
 
 **Known blind spot:** admin alerts and dead-link notices still fail with a `logger.warn` only, so
 the owner learns about them by silence. Tracked in [PRODUCT_PLAN.md](../../PRODUCT_PLAN.md)
-§ Технический бэклог — extend that mechanism rather than adding a second one.
+§ Tech backlog — extend that mechanism rather than adding a second one.
 
 **A deliberate exit reports nothing on its own.** `main.ts`'s `reportAndExit` is bound only to
 `uncaughtException`/`unhandledRejection`, so your own `logger.fatal` + `process.exit(1)` produces no

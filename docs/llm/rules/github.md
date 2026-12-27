@@ -3,11 +3,10 @@
 ## Language
 
 - **English** — everything on GitHub (PR titles/bodies, commit messages, issue text, review
-  comments), all code and comments, `README.md`, `docs/PRODUCT.md` and all of `docs/llm/`.
-  The repo is public; its readers are other developers.
-- **Russian** — exactly three owner-facing docs, because the owner reads them while learning:
-  [PRODUCT_PLAN.md](../../PRODUCT_PLAN.md), [PRODUCT_TECH.md](../../PRODUCT_TECH.md),
-  [DEPLOY.md](../../DEPLOY.md). Nothing else.
+  comments), all code and comments, and every doc but one. The repo is public; its readers are
+  other developers.
+- **Russian** — only [DEPLOY.md](../../DEPLOY.md), the owner's DevOps learning guide. Cite its
+  sections by their Russian headings.
 
 ## Branch Flow
 
