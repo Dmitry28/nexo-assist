@@ -80,6 +80,7 @@ delete this note:
 
 ```bash
 export KUBECONFIG=~/.kube/nexo.yaml
+set -o pipefail # a failed read must stop the chain before the delete
 kubectl get secret nexo-assist-secrets-paused -o json | jq '{data}' |
   kubectl patch secret nexo-assist-secrets --patch-file /dev/stdin &&
   kubectl rollout restart deployment/nexo-assist &&
