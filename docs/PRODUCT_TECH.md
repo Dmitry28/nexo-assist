@@ -73,6 +73,20 @@ line per run. An identical search from different users is fetched once per run. 
 daily credit budget `DAILY_CREDIT_BUDGET` for each set, counted by unique searches; why —
 [PRODUCT_PLAN.md](PRODUCT_PLAN.md) § "The paid fetch tier".
 
+**Paused since 2026-12-27 (owner's decision: save the monthly credits until work on the service
+resumes).** The six paid-rung keys were moved from `nexo-assist-secrets` to
+`nexo-assist-secrets-paused` in the cluster, so only the free rungs run. To resume (tunnel up), then
+delete this note:
+
+```bash
+export KUBECONFIG=~/.kube/nexo.yaml
+kubectl get secret nexo-assist-secrets-paused -o json | jq '{data}' |
+  kubectl patch secret nexo-assist-secrets --patch-file /dev/stdin &&
+  kubectl rollout restart deployment/nexo-assist &&
+  kubectl rollout status deployment/nexo-assist --timeout=180s &&
+  kubectl delete secret nexo-assist-secrets-paused
+```
+
 ## Configuration and secrets (names, not values)
 
 | Where                          | What                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
